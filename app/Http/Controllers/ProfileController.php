@@ -29,7 +29,7 @@ class ProfileController extends Controller
             'name' => ['required', 'string', 'max:100'],
             'email' => ['required', 'email', Rule::unique('customers', 'email')->ignore($customer->id)],
             'phone' => ['required', 'string', Rule::unique('customers', 'phone')->ignore($customer->id)],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:2048'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:2048'],
         ]);
 
         if ($request->hasFile('image')) {
