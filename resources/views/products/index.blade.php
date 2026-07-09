@@ -1,0 +1,105 @@
+@extends('layouts.app')
+
+@section('title', 'Browse Products')
+
+@section('content')
+    <div class="page-header">
+        <h1>Browse All Products 🎒</h1>
+        <p>Handpicked essentials for your dream desk setup!</p>
+        <span class="page-header__count">{{ $items->total() }} cute finds!</span>
+    </div>
+
+    <div class="browse-layout">
+        <aside class="filters">
+            <form method="GET" action="{{ route('products.index') }}" id="filter-form">
+                <div class="filters__top">
+                    <h3>Filters</h3>
+                    <a href="{{ route('products.index') }}" class="filters__clear">Clear Filters</a>
+                </div>
+
+                <div class="filters__group">
+                    <h4>Category</h4>
+                    @foreach ($categories as $category)
+                        <label class="checkbox">
+                            <input type="checkbox" name="category[]" value="{{ $category->id }}"
+                                @checked(in_array($category->id, (array) request('category', [])))>
+                            {{ $category->name }}
+                        </label>
+                    @endforeach
+                </div>
+
+                <div class="filters__group">
+                    <h4>Type</h4>
+                    @foreach ($categories->flatMap->types->unique('id') as $type)
+                        <label class="checkbox">
+                            <input type="checkbox" name="type[]" value="{{ $type->id }}"
+                                @checked(in_array($type->id, (array) request('type', [])))>
+                            {{ $type->name }}
+                        </label>
+                    @endforeach
+                </div>
+
+                <div class="filters__group">
+                    <h4>Price Range</h4>
+                    <div class="price-range">
+                        <input type="number" name="min_price" placeholder="MMK 0" value="{{ request('min_price') }}">
+                        <span>&ndash;</span>
+                        <input type="number" name="max_price" placeholder="MMK 50,000" value="{{ request('max_price') }}">
+                    </div>
+                </div>
+
+                <div class="filters__group filters__toggle-row">
+                    <span>In Stock Only</span>
+                    <label class="switch">
+                        <input type="checkbox" name="in_stock" value="1" @checked(request('in_stock'))>
+                        <span class="switch__track"></span>
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn--primary btn--block">Apply Filters</button>
+            </form>
+
+            <div class="filters__promo">
+                <p>Get 20% off on your first stash!</p>
+                <button type="button" class="btn btn--primary btn--sm">Claim Now</button>
+            </div>
+        </aside>
+
+        <div class="browse-results">
+            <div class="browse-results__toolbar">
+                <span>Showing {{ $items->firstItem() ?? 0 }}-{{ $items->lastItem() ?? 0 }} of {{ $items->total() }} products</span>
+
+                <form method="GET" action="{{ route('products.index') }}" class="sort-form">
+                    @foreach (request()->except('sort') as $key => $value)
+                        @if (is_array($value))
+                            @foreach ($value as $v)
+                                <input type="hidden" name="{{ $key }}[]" value="{{ $v }}">
+                            @endforeach
+                        @else
+                            <input type="hidden" name="{{ $key }}" value="{{ $value }}">
+                        @endif
+                    @endforeach
+                    <label>Sort by:</label>
+                    <select name="sort" onchange="this.form.submit()">
+                        <option value="newest" @selected(request('sort', 'newest') === 'newest')>Newest Arrivals</option>
+                        <option value="price_asc" @selected(request('sort') === 'price_asc')>Price: Low to High</option>
+                        <option value="price_desc" @selected(request('sort') === 'price_desc')>Price: High to Low</option>
+                        <option value="name" @selected(request('sort') === 'name')>Name: A-Z</option>
+                    </select>
+                </form>
+            </div>
+
+            <div class="product-grid">
+                @forelse ($items as $item)
+                    @include('partials.product-card', ['item' => $item])
+                @empty
+                    <p class="empty-state">No products match your filters yet. Try clearing a few! 🧸</p>
+                @endforelse
+            </div>
+
+            <div class="pagination">
+                {{ $items->links() }}
+            </div>
+        </div>
+    </div>
+@endsection
