@@ -15,6 +15,7 @@
         <table class="admin-table">
             <thead>
                 <tr>
+                    <th>Image</th>
                     <th>Customer</th>
                     <th>Email</th>
                     <th>Phone</th>
@@ -26,6 +27,15 @@
             <tbody>
                 @forelse ($customers as $customer)
                     <tr>
+                        <td>
+                            <div class="admin-table__thumb">
+                                @if ($customer->image)
+                                    <img src="{{ asset('storage/' . $customer->image) }}" alt="{{ $customer->name }}">
+                                @else
+                                    👤
+                                @endif
+                            </div>
+                        </td>
                         <td><strong>{{ $customer->name }}</strong></td>
                         <td>{{ $customer->email }}</td>
                         <td>{{ $customer->phone }}</td>
@@ -44,7 +54,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="6" class="admin-table__empty">No customers found.</td></tr>
+                    <tr><td colspan="7" class="admin-table__empty">No customers found.</td></tr>
                 @endforelse
             </tbody>
         </table>

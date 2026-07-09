@@ -13,6 +13,7 @@
         <table class="admin-table">
             <thead>
                 <tr>
+                    <th>Image</th>
                     <th>Category</th>
                     <th>Types</th>
                     <th>Status</th>
@@ -22,6 +23,15 @@
             <tbody>
                 @forelse ($categories as $category)
                     <tr>
+                        <td>
+                            <div class="admin-table__thumb">
+                                @if ($category->image)
+                                    <img src="{{ asset('storage/' . $category->image) }}" alt="{{ $category->name }}">
+                                @else
+                                    🖼️
+                                @endif
+                            </div>
+                        </td>
                         <td>
                             <span style="font-size:18px; margin-right:8px;">{{ $category->icon }}</span>
                             <strong>{{ $category->name }}</strong>
@@ -39,7 +49,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="4" class="admin-table__empty">No categories yet.</td></tr>
+                    <tr><td colspan="5" class="admin-table__empty">No categories yet.</td></tr>
                 @endforelse
             </tbody>
         </table>

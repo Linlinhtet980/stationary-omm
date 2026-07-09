@@ -13,6 +13,7 @@
         <table class="admin-table">
             <thead>
                 <tr>
+                    <th>Image</th>
                     <th>Name</th>
                     <th>Email</th>
                     <th>Role</th>
@@ -23,6 +24,15 @@
             <tbody>
                 @forelse ($staff as $member)
                     <tr>
+                        <td>
+                            <div class="admin-table__thumb">
+                                @if ($member->image)
+                                    <img src="{{ asset('storage/' . $member->image) }}" alt="{{ $member->name }}">
+                                @else
+                                    👤
+                                @endif
+                            </div>
+                        </td>
                         <td><strong>{{ $member->name }}</strong></td>
                         <td>{{ $member->email }}</td>
                         <td><span class="badge badge--active">{{ ucfirst($member->role->name ?? 'staff') }}</span></td>
@@ -40,7 +50,7 @@
                         </td>
                     </tr>
                 @empty
-                    <tr><td colspan="5" class="admin-table__empty">No staff accounts yet.</td></tr>
+                    <tr><td colspan="6" class="admin-table__empty">No staff accounts yet.</td></tr>
                 @endforelse
             </tbody>
         </table>
