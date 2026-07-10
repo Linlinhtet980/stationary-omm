@@ -47,7 +47,8 @@ class ProductController extends Controller
             'price_asc' => $query->orderBy('price', 'asc'),
             'price_desc' => $query->orderBy('price', 'desc'),
             'name' => $query->orderBy('name', 'asc'),
-            default => $query->latest(),
+            'newest' => $query->latest(),
+            default => $query->inRandomOrder(),
         };
 
         $items = $query->paginate(12)->withQueryString();

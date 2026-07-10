@@ -1,5 +1,5 @@
 <div class="product-card">
-    @if ($item->is_new)
+    @if ($item->is_new || request('sort') === 'newest')
         <span class="product-card__badge product-card__badge--new">NEW</span>
     @elseif ($item->is_popular)
         <span class="product-card__badge product-card__badge--popular">POPULAR</span>

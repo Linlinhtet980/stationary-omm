@@ -56,8 +56,30 @@
                     </label>
                 </div>
 
-                <button type="submit" class="btn btn--primary btn--block">Apply Filters</button>
+                <button type="submit" class="btn btn--primary btn--block d-none" id="apply-filters-btn">Apply Filters</button>
             </form>
+
+            <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const form = document.getElementById('filter-form');
+                    const inputs = form.querySelectorAll('input[type="checkbox"]');
+                    const priceInputs = form.querySelectorAll('input[type="number"]');
+                    
+                    // Auto submit on checkbox change
+                    inputs.forEach(input => {
+                        input.addEventListener('change', () => form.submit());
+                    });
+
+                    // Debounce for price inputs
+                    let timeout = null;
+                    priceInputs.forEach(input => {
+                        input.addEventListener('input', () => {
+                            clearTimeout(timeout);
+                            timeout = setTimeout(() => form.submit(), 600); // Wait 600ms after last keystroke
+                        });
+                    });
+                });
+            </script>
 
             <div class="filters__promo">
                 <p>Get 20% off on your first stash!</p>

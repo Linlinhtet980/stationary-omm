@@ -23,6 +23,7 @@ Route::get('/', [HomeController::class, 'index'])->name('home');                
 
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');  // Image 2
 Route::get('/products/{slug}', [ProductController::class, 'show'])->name('products.show'); // Image 3
+Route::view('/about', 'pages.about')->name('about');
 
 // Cart is session-based so guests can add to cart before logging in
 Route::get('/cart', [CartController::class, 'drawer'])->name('cart.drawer');           // Images 4 / 5

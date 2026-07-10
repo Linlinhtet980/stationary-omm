@@ -36,9 +36,9 @@ class CheckoutController extends Controller
     {
         $validated = $request->validate([
             'address_id' => ['nullable', 'exists:addresses,id'],
-            'receiver_name' => ['required_without:address_id', 'string', 'max:100'],
-            'phone_number' => ['required_without:address_id', 'string'],
-            'address_line' => ['required_without:address_id', 'string'],
+            'receiver_name' => ['required_without:address_id', 'nullable', 'string', 'max:100'],
+            'phone_number' => ['required_without:address_id', 'nullable', 'string'],
+            'address_line' => ['required_without:address_id', 'nullable', 'string'],
             'email' => ['nullable', 'email'],
             'save_address' => ['nullable', 'boolean'],
         ]);

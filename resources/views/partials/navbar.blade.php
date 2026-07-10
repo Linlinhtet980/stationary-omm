@@ -7,7 +7,7 @@
         <nav class="navbar__links">
             <a href="{{ route('products.index') }}">Shop</a>
             <a href="{{ route('products.index', ['sort' => 'newest']) }}">New Arrivals</a>
-            <a href="{{ route('products.index', ['category' => 1]) }}">Supplies</a>
+            <a href="{{ route('about') }}">About Us</a>
         </nav>
 
         <form action="{{ route('products.index') }}" method="GET" class="navbar__search">
