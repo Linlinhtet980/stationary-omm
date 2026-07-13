@@ -1,0 +1,19 @@
+<svg width="700" height="500" viewBox="0 0 700 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Removed background rect -->
+  <path d="M70 420C70 315 170 220 315 220C460 220 560 315 560 420" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round"/>
+  <rect x="110" y="120" width="180" height="220" rx="26" fill="#fff"/>
+  <path d="M140 170H250" stroke="#4E5CFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M140 210H250" stroke="#A0B3FF" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+  <path d="M140 250H210" stroke="#C7D0FF" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+  <path d="M140 290H250" stroke="#A0B3FF" stroke-width="10" stroke-linecap="round" opacity="0.75"/>
+  <circle cx="420" cy="180" r="64" fill="#fff" stroke="#4E5CFF" stroke-width="14"/>
+  <path d="M380 200C400 220 440 220 460 200" stroke="#4E5CFF" stroke-width="12" stroke-linecap="round"/>
+  <path d="M410 145L412 170L437 173" stroke="#4E5CFF" stroke-width="10" stroke-linecap="round"/>
+  <path d="M410 170L405 190" stroke="#4E5CFF" stroke-width="10" stroke-linecap="round"/>
+  <rect x="160" y="360" width="120" height="60" rx="24" fill="#4E5CFF"/>
+  <rect x="230" y="390" width="150" height="40" rx="20" fill="#fff" opacity="0.9"/>
+  <path d="M230 130L320 90L410 130" stroke="#fff" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="460" cy="360" r="38" fill="#fff" stroke="#C7D0FF" stroke-width="10"/>
+  <path d="M453 352L467 368" stroke="#4E5CFF" stroke-width="8" stroke-linecap="round"/>
+  <path d="M467 352L453 368" stroke="#4E5CFF" stroke-width="8" stroke-linecap="round"/>
+</svg>

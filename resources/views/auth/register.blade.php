@@ -4,13 +4,16 @@
 
 @section('content')
     <div class="auth-panel auth-panel--brand">
-        <div class="navbar__logo"><span class="navbar__logo-badge">✏️</span> SchoolStash</div>
-        <h2>Join the fun! 🎉<br>Shop with us today</h2>
-        <div class="auth-panel__art">🧒👧👦</div>
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1000&auto=format&fit=crop" class="auth-cover" alt="School Supplies">
+        <div class="auth-panel__overlay">
+            <div class="navbar__logo"><span class="navbar__logo-badge">✏️</span> SchoolStash</div>
+            <h2>Create your account</h2>
+            <p>Start your journey with the right school essentials.</p>
+        </div>
     </div>
 
     <div class="auth-panel auth-panel--form">
-        <h1>Create Your Account ✨</h1>
+        <h1>Create Your Account</h1>
         <p class="auth-panel__subtitle">Set up your profile to start stashing!</p>
 
         <form action="{{ route('register') }}" method="POST">
@@ -46,7 +49,7 @@
                 </div>
             </div>
 
-            <button type="submit" class="btn btn--primary btn--block">Sign Me Up! 🚀</button>
+            <button type="submit" class="btn btn--primary btn--block">Sign Up</button>
 
             <label class="checkbox checkbox--center">
                 <input type="checkbox" name="terms">
@@ -54,7 +57,7 @@
             </label>
             @error('terms') <p class="form-error form-error--center">{{ $message }}</p> @enderror
 
-            <p class="auth-panel__switch">Already a member? <a href="{{ route('login') }}">Login here 💜</a></p>
+            <p class="auth-panel__switch">Already a member? <a href="{{ route('login') }}">Login here</a></p>
         </form>
     </div>
 @endsection
