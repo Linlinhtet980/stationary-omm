@@ -7,24 +7,33 @@
         <section class="hero-slider" id="hero-slider">
             @foreach ($banners as $banner)
                 <div class="hero-slide @if ($loop->first) hero-slide--active @endif">
-                    <div class="hero__content">
-                        <h1>{!! nl2br(e($banner->title)) !!}</h1>
-                        @if ($banner->subtitle)
-                            <p>{{ $banner->subtitle }}</p>
-                        @endif
-                        @if ($banner->button_text)
-                            <a href="{{ $banner->button_link ?? route('products.index') }}" class="btn btn--accent btn--lg">{{ $banner->button_text }}</a>
-                        @endif
+                    <div class="hero-slide__background" style="background-image:url('{{ asset('storage/' . $banner->image) }}')"></div>
+                    <div class="hero-slide__overlay"></div>
+                    <div class="hero-slide__content">
+                        <div class="hero-slide__inner">
+                            <span class="hero-slide__badge">Featured Collection</span>
+                            <h1 class="hero-slide__title">{!! nl2br(e($banner->title)) !!}</h1>
+                            @if ($banner->subtitle)
+                                <p class="hero-slide__subtitle">{{ $banner->subtitle }}</p>
+                            @endif
+                            @if ($banner->button_text)
+                                <a href="{{ $banner->button_link ?? route('products.index') }}" class="btn btn--accent btn--lg hero-slide__cta">
+                                    {{ $banner->button_text }}
+                                    <span class="hero-slide__cta-arrow">→</span>
+                                </a>
+                            @endif
+                        </div>
                     </div>
-                    <div class="hero__art" style="background-image:url('{{ asset('storage/' . $banner->image) }}')" aria-hidden="true"></div>
                 </div>
             @endforeach
 
             @if ($banners->count() > 1)
-                <div class="hero-slider__dots">
-                    @foreach ($banners as $banner)
-                        <button type="button" class="hero-slider__dot @if ($loop->first) hero-slider__dot--active @endif" data-slide="{{ $loop->index }}"></button>
-                    @endforeach
+                <div class="hero-slider__controls">
+                    <div class="hero-slider__dots">
+                        @foreach ($banners as $banner)
+                            <button type="button" class="hero-slider__dot @if ($loop->first) hero-slider__dot--active @endif" data-slide="{{ $loop->index }}" title="Go to slide {{ $loop->iteration }}"></button>
+                        @endforeach
+                    </div>
                 </div>
             @endif
         </section>
