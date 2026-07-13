@@ -1,6 +1,36 @@
 document.addEventListener('DOMContentLoaded', function () {
     const csrfToken = document.querySelector('meta[name="csrf-token"]')?.content;
 
+    /* ---------------- Mobile Menu open/close ---------------- */
+    const mobileMenuToggle = document.getElementById('mobile-menu-toggle');
+    const navbarMenu = document.getElementById('navbar-menu');
+    
+    if (mobileMenuToggle && navbarMenu) {
+        mobileMenuToggle.addEventListener('click', function () {
+            navbarMenu.classList.toggle('is-open');
+        });
+    }
+
+    /* ---------------- Filter Drawer open/close (Mobile) ---------------- */
+    const filterDrawer = document.querySelector('.filters');
+    const filterToggleBtn = document.getElementById('filter-toggle-btn');
+    const filterCloseBtn = document.getElementById('filter-close-btn');
+    const filterApplyBtn = document.getElementById('apply-filters-btn');
+    
+    function openFilters() {
+        filterDrawer?.classList.add('is-open');
+        overlay?.classList.add('is-active');
+    }
+    function closeFilters() {
+        filterDrawer?.classList.remove('is-open');
+        overlay?.classList.remove('is-active');
+    }
+
+    if (filterToggleBtn) filterToggleBtn.addEventListener('click', openFilters);
+    if (filterCloseBtn) filterCloseBtn.addEventListener('click', closeFilters);
+    if (filterApplyBtn) filterApplyBtn.addEventListener('click', closeFilters);
+    if (overlay) overlay.addEventListener('click', closeFilters);
+
     /* ---------------- Cart Drawer open/close ---------------- */
     const drawer = document.getElementById('cart-drawer');
     const overlay = document.getElementById('overlay');

@@ -14,7 +14,10 @@
             <form method="GET" action="{{ route('products.index') }}" id="filter-form">
                 <div class="filters__top">
                     <h3>Filters</h3>
-                    <a href="{{ route('products.index') }}" class="filters__clear">Clear Filters</a>
+                    <div class="filters__top-actions">
+                        <a href="{{ route('products.index') }}" class="filters__clear">Clear Filters</a>
+                        <button type="button" class="filters__close-btn" id="filter-close-btn" aria-label="Close filters">✕</button>
+                    </div>
                 </div>
 
                 <div class="filters__group">
@@ -56,7 +59,7 @@
                     </label>
                 </div>
 
-                <button type="submit" class="btn btn--primary btn--block d-none" id="apply-filters-btn">Apply Filters</button>
+                <button type="button" class="btn btn--primary btn--block filters__apply-btn" id="apply-filters-btn">Apply & Close</button>
             </form>
 
             <script>
@@ -91,7 +94,12 @@
             <div class="browse-results__toolbar">
                 <span>Showing {{ $items->firstItem() ?? 0 }}-{{ $items->lastItem() ?? 0 }} of {{ $items->total() }} products</span>
 
-                <form method="GET" action="{{ route('products.index') }}" class="sort-form">
+                <div class="browse-results__actions">
+                    <button type="button" class="btn btn--outline btn--sm filter-toggle-btn" id="filter-toggle-btn">
+                        ⚙️ Filters
+                    </button>
+
+                    <form method="GET" action="{{ route('products.index') }}" class="sort-form">
                     @foreach (request()->except('sort') as $key => $value)
                         @if (is_array($value))
                             @foreach ($value as $v)
@@ -109,6 +117,7 @@
                         <option value="name" @selected(request('sort') === 'name')>Name: A-Z</option>
                     </select>
                 </form>
+                </div>
             </div>
 
             <div class="product-grid">
