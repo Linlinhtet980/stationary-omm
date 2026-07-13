@@ -104,7 +104,7 @@ class ProfileController extends Controller
     public function destroyAddress(Address $address)
     {
         $this->authorizeAddress($address);
-        $address->delete();
+        $address->forceDelete();
 
         return back()->with('success', 'Address removed.');
     }

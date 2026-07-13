@@ -5,7 +5,7 @@
 @section('content')
     <!-- Cover & Avatar -->
     <div class="profile-cover">
-        <label class="profile-header-avatar">
+        <label class="profile-header-avatar" onclick="document.getElementById('photo-input').click(); return false;">
             @if ($customer->image)
                 <img src="{{ asset('storage/' . $customer->image) }}" alt="{{ $customer->name }}" id="avatar-preview">
             @else
