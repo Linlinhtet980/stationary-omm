@@ -3,7 +3,16 @@
 @section('title', 'Admin Login')
 
 @section('content')
-    <div class="auth-panel auth-panel--form auth-panel--center">
+    <div class="auth-panel auth-panel--brand">
+        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?q=80&w=1000&auto=format&fit=crop" class="auth-cover" alt="Admin Workspace">
+        <div class="auth-panel__overlay">
+            <div class="navbar__logo"><span class="navbar__logo-badge">🛡️</span> SchoolStash Admin</div>
+            <h2>Secure Access</h2>
+            <p>Manage your school supplies inventory and operations securely.</p>
+        </div>
+    </div>
+
+    <div class="auth-panel auth-panel--form">
         <h1>Admin Portal 🔐</h1>
         <p class="auth-panel__subtitle">Sign in to manage SchoolStash</p>
 
